@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>放洋留遊學 · 業務交接手冊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#15292E; --paper:#F3F6F6; --surface:#FFFFFF;
+  --brand:#0E6E63; --brand-deep:#0A4F47; --accent:#E8743B;
+  --muted:#5E7378; --line:#DCE5E5; --line-soft:#E9EFEF;
+  --st-done-bg:#DBF2E6; --st-done-tx:#0F7A50;
+  --st-prog-bg:#D9EBF5; --st-prog-tx:#1E5E80;
+  --st-todo-bg:#F6E9CC; --st-todo-tx:#8A6410;
+  --st-urg-bg:#FBE0D2;  --st-urg-tx:#B4480F;
+  --st-plan-bg:#E7ECEE; --st-plan-tx:#56666B;
+  --font-zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-disp:"Space Grotesk","Noto Sans TC",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+  --shadow:0 1px 2px rgba(21,41,46,.04),0 8px 24px rgba(21,41,46,.06);
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-zh);color:var(--ink);background:var(--paper);line-height:1.75;-webkit-font-smoothing:antialiased;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:var(--brand);text-decoration:none}
+.eyebrow{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(243,246,246,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:11px 22px}
+.brand-mark{display:flex;align-items:baseline;gap:8px;flex:none;font-weight:900;font-size:18px;letter-spacing:.02em}
+.brand-mark span{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.12em}
+.nav-links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{flex:none;font-size:14px;font-weight:500;color:var(--muted);padding:6px 12px;border-radius:8px;white-space:nowrap}
+.nav-links a:hover{color:var(--ink);background:var(--line-soft)}
+.nav-links a.active{color:var(--brand-deep);background:#E1EFEC;font-weight:700}
+.btn{font-family:var(--font-zh);font-weight:700;font-size:14px;cursor:pointer;border:none;border-radius:9px;padding:8px 14px;transition:transform .12s,box-shadow .12s,background .12s;white-space:nowrap}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-deep);transform:translateY(-1px)}
+.btn-ghost{background:var(--surface);color:var(--brand);border:1px solid #BFE0DA}
+.btn-ghost:hover{background:#EAF3F1}
+.btn.on{background:var(--accent);color:#fff}
+.btn:focus-visible,a:focus-visible,input:focus-visible,button:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+
+/* 編輯模式提示列 */
+.edit-bar{display:none;background:#FCF3EC;border-bottom:1px solid #F0D9C8;position:sticky;top:55px;z-index:45}
+body.editing .edit-bar{display:block}
+.edit-bar-inner{max-width:1080px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.edit-bar .msg{font-size:13px;color:var(--st-urg-tx);flex:1;min-width:220px}
+.edit-bar .msg b{font-weight:900}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{scroll-margin-top:74px;padding:50px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.sec-num{font-family:var(--font-mono);font-weight:700;font-size:13px;color:var(--accent);letter-spacing:.1em}
+.sec-head h2{font-size:26px;font-weight:900;letter-spacing:.01em}
+.sec-sub{color:var(--muted);font-size:14.5px;flex-basis:100%;margin-top:-4px}
+
+.hero{background:linear-gradient(160deg,#0A4F47 0%,#0E6E63 60%,#12867A 100%);color:#fff;padding:38px 0 44px}
+.hero-eyebrow{font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:.22em;color:#9FE3D8;text-transform:uppercase}
+.hero h1{font-size:36px;line-height:1.2;font-weight:900;margin:10px 0 6px;letter-spacing:.01em}
+.hero-tag{color:#CFEDE7;font-size:15px;max-width:660px}
+.slip{margin-top:24px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:20px 24px;backdrop-filter:blur(4px)}
+.slip-title{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:#BFE7E0;text-transform:uppercase;margin-bottom:16px}
+.slip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px}
+.field label{display:block;font-size:12.5px;color:#BFE7E0;margin-bottom:6px;font-weight:500}
+.field input{width:100%;font-family:var(--font-zh);font-size:16px;font-weight:700;color:#fff;background:transparent;border:none;border-bottom:1.5px solid rgba(255,255,255,.35);padding:6px 2px;border-radius:0}
+.field input::placeholder{color:rgba(255,255,255,.5);font-weight:400}
+.field .static-val{font-size:15px;font-weight:700;color:#fff;padding:6px 2px;border-bottom:1.5px solid rgba(255,255,255,.35)}
+.ver-pill{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.1em;background:rgba(255,255,255,.15);color:#fff;padding:3px 10px;border-radius:20px;margin-top:14px}
+
+.search-wrap{padding:14px 0 2px}
+.search-box{display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:9px 15px;box-shadow:var(--shadow)}
+.search-box svg{flex:none;color:var(--muted)}
+.search-box input{flex:1;border:none;font-family:var(--font-zh);font-size:15px;color:var(--ink);background:transparent}
+.search-box input:focus{outline:none}
+.search-clear{font-size:13px;color:var(--muted);cursor:pointer;background:none;border:none;display:none}
+.no-result{display:none;text-align:center;color:var(--muted);padding:30px;font-size:15px}
+
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;white-space:nowrap}
+.chip .dot{width:6px;height:6px;border-radius:50%}
+.c-done{background:var(--st-done-bg);color:var(--st-done-tx)} .c-done .dot{background:var(--st-done-tx)}
+.c-prog{background:var(--st-prog-bg);color:var(--st-prog-tx)} .c-prog .dot{background:var(--st-prog-tx)}
+.c-todo{background:var(--st-todo-bg);color:var(--st-todo-tx)} .c-todo .dot{background:var(--st-todo-tx)}
+.c-urg{background:var(--st-urg-bg);color:var(--st-urg-tx)} .c-urg .dot{background:var(--st-urg-tx)}
+.c-plan{background:var(--st-plan-bg);color:var(--st-plan-tx)} .c-plan .dot{background:var(--st-plan-tx)}
+.pending{font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--st-plan-tx);background:var(--st-plan-bg);padding:1px 7px;border-radius:5px;letter-spacing:.04em}
+.platform{display:inline-block;font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--muted);background:var(--line-soft);padding:2px 8px;border-radius:6px}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:20px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+.stat .n{font-family:var(--font-disp);font-size:34px;font-weight:700;color:var(--brand-deep);line-height:1}
+.stat .l{font-size:13px;color:var(--muted);margin-top:7px}
+
+.callout{background:#FCF7F2;border:1px solid #F0E0D2;border-left:4px solid var(--accent);border-radius:11px;padding:16px 20px;margin:18px 0;font-size:14.5px;color:var(--ink)}
+.callout b{color:var(--st-urg-tx)}
+.callout.info{background:#EFF7F5;border-color:#CDE7E1;border-left-color:var(--brand)}
+.callout.info b{color:var(--brand-deep)}
+
+.assign-table{width:100%;border-collapse:collapse;font-size:14px;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.assign-table th{background:#EAF3F1;text-align:left;font-size:12.5px;font-weight:700;color:var(--brand-deep);padding:12px 14px}
+.assign-table td{padding:11px 14px;border-top:1px solid var(--line-soft);vertical-align:middle}
+.assign-table tr:hover td{background:#FAFCFC}
+.assign-table .rownum{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:700}
+.assign-table .item-nm{font-weight:700;color:var(--ink)}
+.assign-table input.name-in{width:100%;min-width:96px;font-family:var(--font-zh);font-size:14.5px;font-weight:700;color:var(--brand-deep);border:none;border-bottom:1.5px dashed #C6D3D3;background:transparent;padding:4px 2px}
+.assign-table input.name-in::placeholder{color:#B7C2C2;font-weight:400}
+.assign-table input.name-in:focus{border-bottom-color:var(--accent);outline:none}
+.grouprow td{background:#F4F8F7;font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand);padding:8px 14px}
+
+.item-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:16px}
+.item-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.item-code{font-family:var(--font-mono);font-weight:700;font-size:12px;color:#fff;background:var(--brand);padding:3px 9px;border-radius:7px}
+.item-card h3{font-size:19px;font-weight:900}
+.item-assign{display:inline-flex;align-items:center;gap:9px;font-size:14px;color:var(--ink);margin:8px 0 12px;padding:7px 14px;background:#F0F8F6;border:1px solid #D5EAE5;border-radius:9px}
+.item-assign .lb{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.assignee{font-weight:900;color:var(--brand-deep)}
+.assignee.unassigned{color:#AEBBBB;font-weight:600}
+.item-plain{font-size:15px;color:var(--ink);line-height:1.85}
+.item-fact{font-size:14px;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.item-fact b{color:var(--ink);font-weight:700}
+
+.detail-toggle{margin-top:16px;width:100%;text-align:left;background:#F7FAFA;border:1px solid var(--line);border-radius:10px;padding:11px 15px;cursor:pointer;font-family:var(--font-zh);font-weight:700;font-size:13.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.detail-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.detail-toggle .tc{font-family:var(--font-mono);font-size:10.5px;background:var(--st-plan-bg);color:var(--st-plan-tx);padding:2px 8px;border-radius:20px;flex:none}
+.detail-toggle .chev2{transition:transform .25s;flex:none}
+.detail-toggle[aria-expanded="true"] .chev2{transform:rotate(180deg)}
+.detail-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.detail-toggle[aria-expanded="true"]+.detail-body{max-height:3200px}
+.detail-inner{padding:16px 2px 2px}
+.kv{font-size:14px;margin:7px 0}
+.kv b{font-weight:700;color:var(--brand-deep)}
+.steps{counter-reset:s;list-style:none;margin:6px 0}
+.steps li{position:relative;padding:6px 0 6px 34px;font-size:14px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:22px;height:22px;background:var(--brand);color:#fff;border-radius:50%;font-family:var(--font-mono);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.subttl{font-family:var(--font-mono);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:16px 0 8px}
+
+/* ===== 連結管理:每一區的連結 ===== */
+.links-zone{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lz-label{font-family:var(--font-mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);width:100%;margin-bottom:-2px}
+.link-btn{font-size:13px;font-weight:700;color:var(--brand);border:1px solid #BFE0DA;background:#F0F8F6;padding:6px 13px;border-radius:8px;display:inline-flex;align-items:center;gap:6px}
+.link-btn:hover{background:#E2F1ED}
+.lz-row{display:inline-flex;align-items:center;background:#F0F8F6;border:1px solid #BFE0DA;border-radius:8px;overflow:hidden}
+.lz-row .lz-open{font-size:13px;font-weight:700;color:var(--brand);padding:6px 12px}
+.lz-row .lz-open:hover{background:#E2F1ED}
+.lz-ico{border:none;background:none;cursor:pointer;color:var(--muted);padding:6px 8px;font-size:13px;display:none;align-items:center;border-left:1px solid #CFE6E0}
+body.editing .lz-ico{display:inline-flex}
+.lz-ico:hover{background:#DCEEE9;color:var(--ink)}
+.lz-ico.del:hover{color:#B4480F;background:#FBE0D2}
+.lz-add{display:none;font-size:13px;font-weight:700;color:var(--muted);border:1px dashed #B7C7C7;background:transparent;padding:6px 12px;border-radius:8px;cursor:pointer}
+body.editing .lz-add{display:inline-flex;align-items:center;gap:5px}
+.lz-add:hover{border-color:var(--brand);color:var(--brand)}
+.lz-empty{display:none;font-size:13px;color:#AEBBBB}
+body.editing .lz-empty{display:inline}
+.lz-form{width:100%;margin-top:8px;background:#F7FAFA;border:1px dashed var(--line);border-radius:10px;padding:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lz-form input{flex:1;min-width:140px;font-family:var(--font-zh);font-size:14px;border:1px solid var(--line);border-radius:8px;padding:8px 11px;background:#fff}
+.lz-form input:focus{outline:none;border-color:var(--brand)}
+.lz-form .mini{font-size:13px;font-weight:700;padding:8px 14px;border-radius:8px;border:none;cursor:pointer}
+.lz-form .mini.save{background:var(--brand);color:#fff}
+.lz-form .mini.cancel{background:var(--line-soft);color:var(--muted)}
+
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.tbl th{background:#EAF3F1;text-align:left;font-size:12px;font-weight:700;color:var(--brand-deep);padding:11px 13px}
+.tbl td{padding:10px 13px;border-top:1px solid var(--line-soft);vertical-align:middle}
+.tbl tr:hover td{background:#FAFCFC}
+.todo-list{list-style:none}
+.todo-list li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--st-plan-tx);border-radius:10px;padding:11px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
+.todo-list li.now{border-left-color:var(--accent)}
+.todo-list li.soon{border-left-color:var(--brand)}
+.todo-list li .tx{flex:1;font-size:14px}
+
+.progress-wrap{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 20px;box-shadow:var(--shadow);margin-bottom:16px}
+.progress-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.progress-top .pl{font-weight:700;font-size:15px}
+.progress-top .pn{font-family:var(--font-mono);font-weight:700;color:var(--brand-deep)}
+.bar{height:10px;background:var(--line-soft);border-radius:20px;overflow:hidden}
+.bar-fill{height:100%;width:0;background:linear-gradient(90deg,var(--brand),#16A38F);border-radius:20px;transition:width .4s}
+.chk-group{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 20px 14px;box-shadow:var(--shadow);margin-bottom:14px}
+.chk-group h4{font-size:13px;font-weight:900;color:var(--brand-deep);padding:12px 0 4px;font-family:var(--font-mono);letter-spacing:.06em;text-transform:uppercase}
+.chk-item{display:flex;align-items:flex-start;gap:11px;padding:8px 0;border-top:1px solid var(--line-soft);cursor:pointer;font-size:14px}
+.chk-item input{width:18px;height:18px;margin-top:3px;accent-color:var(--brand);cursor:pointer;flex:none}
+.chk-item.checked{color:var(--muted);text-decoration:line-through}
+
+.prompt-card{background:#0F2A2E;border-radius:13px;overflow:hidden;box-shadow:var(--shadow)}
+.prompt-head{display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#0A1F22;border-bottom:1px solid #1E3D42}
+.prompt-head .pt{font-family:var(--font-mono);font-size:12px;font-weight:700;color:#9FE3D8;letter-spacing:.06em}
+.prompt-copy{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:#0F2A2E;background:#9FE3D8;border:none;padding:6px 12px;border-radius:7px;cursor:pointer}
+.prompt-copy.done{background:#16A38F;color:#fff}
+pre.prompt{margin:0;padding:18px;color:#D7E8E5;font-family:var(--font-mono);font-size:12.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word}
+
+/* 匯出視窗 */
+.modal{display:none;position:fixed;inset:0;background:rgba(10,31,34,.55);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:16px;max-width:660px;width:100%;padding:26px;max-height:82vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal-box h3{font-size:19px;font-weight:900;margin-bottom:8px}
+.modal-box p{font-size:14px;color:var(--muted);margin-bottom:14px;line-height:1.7}
+.modal-box textarea{width:100%;height:220px;font-family:var(--font-mono);font-size:12px;line-height:1.6;border:1px solid var(--line);border-radius:10px;padding:12px;background:#F7FAFA;resize:vertical}
+.modal-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+
+footer{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 50px;color:var(--muted);font-size:13px;text-align:center}
+
+@media (max-width:680px){
+  .hero h1{font-size:28px} .sec-head h2{font-size:21px}
+  .topbar-inner{padding:10px 16px;gap:10px} .wrap{padding:0 16px}
+  .item-card{padding:18px} .assign-table{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  .topbar,.search-wrap,.edit-bar,.no-print,.lz-add,.lz-ico,.lz-form,.modal{display:none!important}
+  body{background:#fff;font-size:11.5px}
+  .hero{background:#0A4F47!important}
+  section{padding:16px 0}
+  .item-card,.chk-group,.stat,.prompt-card{break-inside:avoid;box-shadow:none}
+  .detail-body{max-height:none!important;overflow:visible!important}
+  a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-mark">放洋交接 <span>HANDOVER</span></div>
+    <nav class="nav-links" id="nav">
+      <a href="#overview">分工總表</a>
+      <a href="#systems">系統</a>
+      <a href="#work">業務營運</a>
+      <a href="#transfer">系統轉移</a>
+      <a href="#appendix">附錄</a>
+    </nav>
+    <button class="btn btn-ghost no-print" id="editToggle" onclick="toggleEdit()">編輯連結</button>
+    <button class="btn btn-primary no-print" onclick="window.print()">列印 / PDF</button>
+  </div>
+</header>
+
+<div class="edit-bar">
+  <div class="edit-bar-inner">
+    <div class="msg"><b>編輯模式</b>：各區都能新增 / 編輯 / 刪除連結。變更只存在<b>這台裝置的瀏覽器</b>；要讓所有人看到，請按〔匯出設定〕把連結貼回 GitHub 原始碼並 Commit。</div>
+    <button class="btn btn-primary" onclick="openExport()">匯出設定</button>
+    <button class="btn btn-ghost" onclick="resetLinks()">重設</button>
+    <button class="btn btn-ghost" onclick="toggleEdit()">完成</button>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">業務交接手冊</div>
+    <h1>放洋留遊學 業務交接</h1>
+    <p class="hero-tag">盤點原負責人手上全部工作，共 10 項。可直接在分工總表指派接手人；每一區都能新增相關連結（按右上角「編輯連結」）。技術細節收在各項的「給接手人的細節」裡。</p>
+    <div class="slip">
+      <div class="slip-title">交接移交單 · Handover Slip</div>
+      <div class="slip-grid">
+        <div class="field"><label>移交人（原負責人）</label><input type="text" placeholder="請填寫"></div>
+        <div class="field"><label>接手人</label><div class="static-val">依下方分工總表指派</div></div>
+        <div class="field"><label>交接日期</label><input type="text" placeholder="YYYY / MM / DD"></div>
+        <div class="field"><label>離職後可聯絡至</label><input type="text" placeholder="YYYY / MM / DD"></div>
+      </div>
+      <span class="ver-pill">分工待指派 · 細節待回填</span>
+    </div>
+  </div>
+</div>
+
+<div class="search-wrap no-print">
+  <div class="search-box">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input type="text" id="search" placeholder="搜尋工作、關鍵字…（例如：報價、廠商、定價、社群）">
+    <button class="search-clear" id="searchClear" onclick="clearSearch()">清除</button>
+  </div>
+</div>
+<div class="no-result" id="noResult">找不到符合「<span id="nrTerm"></span>」的內容</div>
+
+<main class="wrap">
+
+<!-- ===== 分工總表 ===== -->
+<section id="overview">
+  <div class="sec-head"><span class="sec-num">00</span><h2>誰接手什麼</h2>
+    <p class="sec-sub">全部工作一頁看完。在「接手人」欄打字指派，會同步顯示到下方每項工作。</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="n">10</div><div class="l">工作項目待分派</div></div>
+    <div class="stat"><div class="n">3</div><div class="l">自建系統</div></div>
+    <div class="stat"><div class="n">4</div><div class="l">立即處理事項</div></div>
+    <div class="stat"><div class="n">5</div><div class="l">已上架個人遊學</div></div>
+  </div>
+  <div class="callout searchable">
+    <b>給主管：</b>這 10 項可分給不同同仁。有 <b>4 項需立即接手</b>：廠商接洽、產品定價、社群名單、系統轉移。若分給團隊，大致分三類：系統維運類（1–3）、營運業務類（廠商、產品）、行銷社群類（社群、教育訓練）。系統轉移最好在離職前完成。
+  </div>
+  <table class="assign-table searchable">
+    <thead><tr><th style="width:32px"></th><th>工作項目</th><th style="width:150px">接手人</th><th style="width:100px">目前狀況</th><th style="width:96px">急迫度</th></tr></thead>
+    <tbody>
+      <tr class="grouprow"><td colspan="5">系統（呈現為 3 套）</td></tr>
+      <tr><td class="rownum">1</td><td class="item-nm">廠商維運系統<br><small style="color:var(--muted);font-weight:400">含文件預審</small></td><td><input class="name-in" data-role="s1" placeholder="待指派"></td><td><span class="chip c-done"><span class="dot"></span>使用中</span></td><td><span class="chip c-prog">盡快</span></td></tr>
+      <tr><td class="rownum">2</td><td class="item-nm">語校 CMS 系統<br><small style="color:var(--muted);font-weight:400">含報價模組</small></td><td><input class="name-in" data-role="s2" placeholder="待指派"></td><td><span class="chip c-done"><span class="dot"></span>使用中</span></td><td><span class="chip c-prog">盡快</span></td></tr>
+      <tr><td class="rownum">3</td><td class="item-nm">社群監控＋文案產生器</td><td><input class="name-in" data-role="s3" placeholder="待指派"></td><td><span class="chip c-done"><span class="dot"></span>使用中</span></td><td><span class="chip c-plan">穩定後</span></td></tr>
+      <tr class="grouprow"><td colspan="5">業務與營運</td></tr>
+      <tr><td class="rownum">4</td><td class="item-nm">廠商接洽與合約</td><td><input class="name-in" data-role="w4" placeholder="待指派"></td><td><span class="chip c-prog"><span class="dot"></span>進行中</span></td><td><span class="chip c-urg">立即</span></td></tr>
+      <tr><td class="rownum">5</td><td class="item-nm">產品與定價</td><td><input class="name-in" data-role="w5" placeholder="待指派"></td><td><span class="chip c-urg"><span class="dot"></span>卡關</span></td><td><span class="chip c-urg">立即</span></td></tr>
+      <tr><td class="rownum">6</td><td class="item-nm">社群經營</td><td><input class="name-in" data-role="w6" placeholder="待指派"></td><td><span class="chip c-todo"><span class="dot"></span>待加強</span></td><td><span class="chip c-urg">立即</span></td></tr>
+      <tr><td class="rownum">7</td><td class="item-nm">業務教育訓練</td><td><input class="name-in" data-role="w7" placeholder="待指派"></td><td><span class="chip c-prog"><span class="dot"></span>進行中</span></td><td><span class="chip c-prog">盡快</span></td></tr>
+      <tr><td class="rownum">8</td><td class="item-nm">主管交辦 / 跨部門</td><td><input class="name-in" data-role="w8" placeholder="待指派"></td><td><span class="chip c-plan"><span class="dot"></span>常態</span></td><td><span class="chip c-plan">穩定後</span></td></tr>
+      <tr><td class="rownum">9</td><td class="item-nm">部門常態工作</td><td><input class="name-in" data-role="w9" placeholder="待指派"></td><td><span class="chip c-plan"><span class="dot"></span>常態</span></td><td><span class="chip c-plan">穩定後</span></td></tr>
+      <tr class="grouprow"><td colspan="5">跨系統特別任務</td></tr>
+      <tr><td class="rownum">10</td><td class="item-nm">系統轉移到公司</td><td><input class="name-in" data-role="x10" placeholder="待指派"></td><td><span class="chip c-todo"><span class="dot"></span>待啟動</span></td><td><span class="chip c-urg">立即</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===== 系統 ===== -->
+<section id="systems">
+  <div class="sec-head"><span class="sec-num">01</span><h2>系統（3 套）</h2>
+    <p class="sec-sub">白話說明每套系統。技術細節與帳號在「給接手人的細節」裡；相關連結可在各卡自由增修。</p>
+  </div>
+
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">1</span><h3>廠商維運系統</h3><span class="chip c-done"><span class="dot"></span>使用中</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="s1">待指派</span></div>
+    <p class="item-plain">管理所有合作廠商的系統。從開始接觸、洽談、簽約到暫停合作，狀態都在這裡管理；新增一家廠商時，系統會自動在公司雲端建好對應的資料夾。它還會用 AI 幫忙讀合約、產出給老闆的合作評估報告。<b>這套也包含「文件預審」</b>：把廠商丟過來的一堆檔案自動判斷、建議怎麼歸檔，整理好的資料就是下一套系統（語校 CMS）的來源。</p>
+    <div class="item-fact"><b>目前狀況：</b>使用中，七步驟合作 SOP 已建立、AI 合約評估已導入。使用者：營運部門。</div>
+    <div class="links-zone" data-zone="s1"></div>
+    <button class="detail-toggle no-print" aria-expanded="false" onclick="toggleDetail(this)"><span>給接手人的細節（技術 / 帳號 / 轉移）</span><span style="display:flex;align-items:center;gap:8px"><span class="tc">待補</span><svg class="chev2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="detail-body"><div class="detail-inner">
+      <p class="kv"><b>使用技術：</b>Firebase Hosting（前端）；後端、資料庫、AI 合約分析模組 <span class="pending">待補</span></p>
+      <p class="kv"><b>包含的「文件預審」是獨立部署：</b>GitHub Pages + Google Apps Script + Gemini，會另外產執行報告到 Google Sheet。轉移時這塊要單獨處理。</p>
+      <p class="kv"><b>連結性質：</b>目前提供的是 Firebase PR 預覽連結，正式網址 <span class="pending">待確認</span></p>
+      <p class="kv"><b>帳號 / 金鑰 / repo：</b>Firebase 專案、公司雲端帳號、AI 分析金鑰、程式碼位置 — 全部 <span class="pending">待補</span></p>
+      <p class="kv"><b>待解決 / 維護雷區：</b><span class="pending">待補</span></p>
+    </div></div>
+  </div>
+
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">2</span><h3>語校 CMS 系統</h3><span class="chip c-done"><span class="dot"></span>使用中</span><span class="chip c-prog"><span class="dot"></span>報價模組開發中</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="s2">待指派</span></div>
+    <p class="item-plain">業務諮詢時的「客製化簡報產生器」。把語言學校的資料存在系統裡，業務依學生需求點一點，就能即時生出一頁專屬的介紹頁（LP）給學生看——<b>這是市面上同業還沒有的做法</b>。<b>這套也包含「報價模組」</b>：學生選好課程 / 住宿 / 方案後，自動算出報價單，分成給客戶看的版本、以及含利潤和回傭的內部版本，儲存後自動備份到雲端。</p>
+    <div class="item-fact"><b>目前狀況：</b>CMS 本體使用中；<b>報價模組仍在開發、尚未完成串接</b>。使用者：業務、營運。</div>
+    <div class="links-zone" data-zone="s2"></div>
+    <button class="detail-toggle no-print" aria-expanded="false" onclick="toggleDetail(this)"><span>給接手人的細節（技術 / 帳號 / 轉移）</span><span style="display:flex;align-items:center;gap:8px"><span class="tc">待補</span><svg class="chev2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="detail-body"><div class="detail-inner">
+      <p class="subttl">CMS 本體</p>
+      <p class="kv"><b>使用技術：</b>GitHub Pages（靜態前端）+ Claude skill 腳本（匯入資料）；資料庫結構、匯入腳本位置 <span class="pending">待補</span></p>
+      <ol class="steps"><li>文件預審把廠商資料分類好</li><li>Claude skill 腳本產出、匯入 CMS</li><li>業務依學生需求點選（排序 / 顯示 / 手動修改）</li><li>產出客製化 LP 給學生看</li></ol>
+      <p class="subttl">報價模組（獨立部署）</p>
+      <p class="kv"><b>使用技術：</b>Vercel（推測 Next.js / React，<span class="pending">待確認</span>）。<b>關鍵：</b>與 CMS 串接進度。回傭 / 淨利計算邏輯來源 <span class="pending">待補</span></p>
+      <p class="kv"><b>帳號 / 金鑰 / repo：</b>GitHub repo、Vercel 專案、雲端備份位置 — <span class="pending">待補</span></p>
+    </div></div>
+  </div>
+
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">3</span><h3>社群監控＋文案產生器</h3><span class="chip c-done"><span class="dot"></span>使用中</span><span class="chip c-todo"><span class="dot"></span>目前限 Threads</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="s3">待指派</span></div>
+    <p class="item-plain">幫社群小編的工具。自動抓社群平台每天的發文、分析什麼時間、什麼主題比較有效（目前以 Threads 為主）；還內建文案產生器，讓小編快速生出各平台的貼文和回覆。</p>
+    <div class="item-fact"><b>目前狀況：</b>使用中，目前以 Threads 數據監控為主。使用者：各社群平台負責人、行銷。</div>
+    <div class="links-zone" data-zone="s3"></div>
+    <button class="detail-toggle no-print" aria-expanded="false" onclick="toggleDetail(this)"><span>給接手人的細節（技術 / 帳號 / 轉移）</span><span style="display:flex;align-items:center;gap:8px"><span class="tc">待補</span><svg class="chev2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="detail-body"><div class="detail-inner">
+      <p class="kv"><b>使用技術：</b>GitHub Pages（前端）+ 爬蟲（排程 / 後端 <span class="pending">待補</span>）+ 文案產生器（串 LLM <span class="pending">待補</span>）</p>
+      <p class="kv"><b>帳號 / 金鑰 / repo：</b>GitHub repo、爬蟲部署、3 大社群帳號與 API、LLM 金鑰 — <span class="pending">待補</span></p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===== 業務營運 ===== -->
+<section id="work">
+  <div class="sec-head"><span class="sec-num">02</span><h2>業務與營運</h2></div>
+
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">4</span><h3>廠商接洽與合約</h3><span class="chip c-prog"><span class="dot"></span>進行中</span><span class="chip c-urg">立即</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="w4">待指派</span></div>
+    <p class="item-plain">跟廠商打交道的所有事：聯繫、談合約、推進簽約、安排教育訓練、整理廠商資料。目前有舊廠商在續約、也有新廠商在簽約。</p>
+    <div class="item-fact"><b>要注意：</b>目前進行中的廠商名單與各自談到哪一步，需要原負責人<b>面對面交接</b>；窗口聯絡方式、合約待調整項也一併。<span class="pending">名單待補</span></div>
+    <div class="links-zone" data-zone="w4"></div>
+  </div>
+
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">5</span><h3>產品與定價</h3><span class="chip c-urg"><span class="dot"></span>卡關</span><span class="chip c-urg">立即</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="w5">待指派</span></div>
+    <p class="item-plain">規劃遊學產品、從成本算出利潤、訂出價格、安排上線。包含兩塊：<b>寒假遊學團</b>，以及已經上架的 <b>5 間個人遊學</b>（EP、ILSC、EC、Kaplan、SGIC）。</p>
+    <div class="callout searchable" style="margin:12px 0 0"><b>卡關中：</b>寒假遊學團的<b>出團時間和定價都還沒訂出來</b>。時間沒定就不能對外開賣、不能收訂金，建議最優先敲定。</div>
+    <div class="item-fact"><b>要注意：</b>成本 → 利潤 → 定價的計算方式 / 試算表位置 <span class="pending">待補</span>；產品上線計劃 <span class="pending">待補</span>。</div>
+    <div class="links-zone" data-zone="w5"></div>
+  </div>
+
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">6</span><h3>社群經營</h3><span class="chip c-todo"><span class="dot"></span>待加強</span><span class="chip c-urg">立即</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="w6">待指派</span></div>
+    <p class="item-plain">實際經營遊學社群、發文、回覆訊息。目前約 170 位粉絲；IG 輪播圖文停更、Threads 偶爾發。<b>已經累積了一些想諮詢的名單還沒跟進——這些是潛在客戶</b>，越晚跟進越容易流失。</p>
+    <div class="item-fact"><b>機會點：</b>產品上線後若加碼經營，可帶進不少諮詢名單。可搭配「社群監控＋文案產生器」（第 3 項）。名單跟進後回報給誰 <span class="pending">待定</span>。</div>
+    <div class="links-zone" data-zone="w6"></div>
+  </div>
+
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">7</span><h3>業務教育訓練</h3><span class="chip c-prog"><span class="dot"></span>進行中</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="w7">待指派</span></div>
+    <p class="item-plain">教業務怎麼賣。做線上教學手冊（內部版 + 給通路 TKB 的版本）、整理常見問答（FAQ）、釐清獎金怎麼分。5/29 辦過一次全通路教育訓練，之後預計每 3 個月一次。</p>
+    <div class="item-fact"><b>要注意：</b><b>「獎金怎麼分」還沒定案</b>，是未結案項目，接手後要處理。</div>
+    <div class="links-zone" data-zone="w7"></div>
+  </div>
+
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">8</span><h3>主管交辦 / 跨部門</h3><span class="chip c-plan"><span class="dot"></span>常態</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="w8">待指派</span></div>
+    <p class="item-plain">跨部門溝通（設計、行銷、通路、其他品牌主管）、帶業務新人。內容不固定，看當期需求調整。</p>
+    <div class="item-fact"><b>要注意：</b>各部門的對接窗口是誰 <span class="pending">待補</span>，建議由原負責人口頭交接。</div>
+    <div class="links-zone" data-zone="w8"></div>
+  </div>
+
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">9</span><h3>部門常態工作</h3><span class="chip c-plan"><span class="dot"></span>常態</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="w9">待指派</span></div>
+    <p class="item-plain">優化業務和行政的做事流程、撰寫 SOP、活動支援（提案、主持、到場支援）。內容不固定，看當期需求。</p>
+    <div class="links-zone" data-zone="w9"></div>
+  </div>
+</section>
+
+<!-- ===== 系統轉移 ===== -->
+<section id="transfer">
+  <div class="sec-head"><span class="sec-num">03</span><h2>系統轉移到公司</h2>
+    <p class="sec-sub">全部系統目前掛在個人帳號下，需在離職前搬到公司名下。</p>
+  </div>
+  <div class="item-card searchable">
+    <div class="item-top"><span class="item-code">10</span><h3>把系統搬到公司名下</h3><span class="chip c-urg"><span class="dot"></span>重要</span></div>
+    <div class="item-assign"><span class="lb">接手人</span><span class="assignee unassigned" data-name="x10">待指派</span></div>
+    <p class="item-plain">目前這些系統（含程式碼、帳號、金鑰）都掛在原負責人的<b>個人帳號</b>下。<b>如果不在離職前轉移到公司名下，公司之後可能無法維護、甚至拿不回這些系統。</b>需要指派一位窗口，跟各系統的 Claude Code 一起把它們搬到公司帳號，之後也負責跟工程 / Claude Code 協作維護。</p>
+    <div class="callout info searchable" style="margin:12px 0"><b>重點提醒：</b>呈現上系統是 3 套，但技術上其實是 <b>6 個各自獨立的部署</b>（廠商維運、文件預審、CMS、報價、社群監控，加上業務手冊 fanyang-tools），轉移要逐一處理。</div>
+    <div class="links-zone" data-zone="x10"></div>
+    <button class="detail-toggle no-print" aria-expanded="false" onclick="toggleDetail(this)"><span>轉移前，主管 / 原負責人要先準備的公司端資訊</span><span style="display:flex;align-items:center;gap:8px"><span class="tc">需填寫</span><svg class="chev2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></button>
+    <div class="detail-body"><div class="detail-inner">
+      <p class="kv" style="margin-bottom:10px">這 8 項是「東西要搬去哪」，所有系統共用，填好後附在給各系統 Claude Code 的指令開頭：</p>
+      <p class="kv">1. 公司 GitHub Organization（若無 → 先建立，指定 admin）</p>
+      <p class="kv">2. 公司 Google 帳號（雲端資料夾 / Sheet / GAS / Gemini）</p>
+      <p class="kv">3. 公司 Firebase 團隊 / 帳號</p>
+      <p class="kv">4. 公司 Vercel 團隊</p>
+      <p class="kv">5. 各 API 金鑰改用公司帳號重辦（Gemini、文案 LLM、社群 API）</p>
+      <p class="kv">6. 付款方式（公司卡 / 請款流程）</p>
+      <p class="kv">7. 自訂網域（若要改用公司網域）</p>
+      <p class="kv">8. 技術窗口是誰（實際執行轉移的人）</p>
+      <p class="kv" style="margin-top:12px"><b>常見雷區：</b>GitHub Pages 換帳號後<b>網址一定會變</b>，所有串到舊網址的地方都要更新（例如 CMS 串報價的網址）。</p>
+    </div></div>
+  </div>
+</section>
+
+<!-- ===== 附錄 ===== -->
+<section id="appendix">
+  <div class="sec-head"><span class="sec-num">A</span><h2>附錄 · 給接手人的工具箱</h2></div>
+
+  <h3 class="eyebrow" style="margin:6px 0 12px">所有連結總覽（自動彙整各區連結）</h3>
+  <div id="allLinks"></div>
+
+  <h3 class="eyebrow" style="margin:30px 0 12px">雲端資料夾（交接資料）</h3>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:10px">要留給接手人的雲端資料夾連結放這裡。按右上角「編輯連結」即可新增 / 修改 / 刪除。</p>
+  <div class="links-zone" data-zone="cloud"></div>
+
+  <h3 class="eyebrow" style="margin:30px 0 12px">帳號轉移進度表（6 個獨立部署）</h3>
+  <table class="tbl searchable">
+    <thead><tr><th>部署</th><th>平台</th><th>目前歸屬</th><th>轉移目的地</th><th>狀態</th></tr></thead>
+    <tbody>
+      <tr><td>廠商維運</td><td>Firebase</td><td>個人</td><td>公司 Firebase</td><td><span class="pending">未開始</span></td></tr>
+      <tr><td>文件預審</td><td>GitHub Pages + GAS</td><td>個人</td><td>公司 GitHub / Google</td><td><span class="pending">未開始</span></td></tr>
+      <tr><td>語校 CMS</td><td>GitHub Pages</td><td>個人</td><td>公司 GitHub</td><td><span class="pending">未開始</span></td></tr>
+      <tr><td>報價模組</td><td>Vercel</td><td>個人</td><td>公司 Vercel</td><td><span class="pending">未開始</span></td></tr>
+      <tr><td>社群監控</td><td>GitHub Pages</td><td>個人</td><td>公司 GitHub</td><td><span class="pending">未開始</span></td></tr>
+      <tr><td>業務手冊 fanyang-tools</td><td>GitHub Pages</td><td>個人</td><td>公司 GitHub</td><td><span class="pending">未開始</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="eyebrow" style="margin:30px 0 12px">每月固定成本（待填金額）</h3>
+  <table class="tbl searchable">
+    <thead><tr><th>服務</th><th>用途</th><th>月費</th><th>目前付款</th></tr></thead>
+    <tbody>
+      <tr><td>Firebase</td><td>廠商維運系統託管</td><td><span class="pending">待補</span></td><td><span class="pending">待補</span></td></tr>
+      <tr><td>Vercel</td><td>報價模組託管</td><td><span class="pending">待補</span></td><td><span class="pending">待補</span></td></tr>
+      <tr><td>Gemini</td><td>文件預審分析</td><td><span class="pending">待補</span></td><td><span class="pending">待補</span></td></tr>
+      <tr><td>文案 LLM</td><td>文案產生器</td><td><span class="pending">待補</span></td><td><span class="pending">待補</span></td></tr>
+      <tr><td>爬蟲 / 排程</td><td>社群監控</td><td><span class="pending">待補</span></td><td><span class="pending">待補</span></td></tr>
+    </tbody>
+  </table>
+
+  <h3 class="eyebrow" style="margin:30px 0 12px">待解決問題總清單</h3>
+  <ul class="todo-list searchable">
+    <li class="now"><span class="chip c-urg"><span class="dot"></span>立即</span><span class="tx">寒假遊學團：出團時間與定價都未定</span></li>
+    <li class="now"><span class="chip c-urg"><span class="dot"></span>立即</span><span class="tx">待跟進諮詢名單（不跟進會流失）</span></li>
+    <li class="now"><span class="chip c-urg"><span class="dot"></span>立即</span><span class="tx">進行中廠商續簽 / 簽約（需補名單與進度）</span></li>
+    <li class="now"><span class="chip c-urg"><span class="dot"></span>立即</span><span class="tx">系統轉移到公司（離職前完成，否則可能拿不回）</span></li>
+    <li class="soon"><span class="chip c-prog"><span class="dot"></span>盡快</span><span class="tx">獎金拆分釐清（未結案）</span></li>
+    <li class="soon"><span class="chip c-prog"><span class="dot"></span>盡快</span><span class="tx">報價模組 ↔ CMS 串接進度確認</span></li>
+    <li class="soon"><span class="chip c-prog"><span class="dot"></span>盡快</span><span class="tx">各系統 repo / 金鑰 / 每月成本盤點</span></li>
+  </ul>
+
+  <h3 class="eyebrow" style="margin:30px 0 12px">交接檢核表</h3>
+  <div class="progress-wrap">
+    <div class="progress-top"><span class="pl">交接完成度</span><span class="pn" id="chkCount">0 / 0</span></div>
+    <div class="bar"><div class="bar-fill" id="chkBar"></div></div>
+  </div>
+  <div class="chk-group searchable">
+    <h4>系統與轉移</h4>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>6 個部署的帳號、金鑰、repo 已盤點</span></label>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>公司端目標帳號 8 項已備妥</span></label>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>6 個部署已全部轉移到公司名下</span></label>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>換網址後的串接已更新並驗證</span></label>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>報價模組與 CMS 串接進度已確認</span></label>
+  </div>
+  <div class="chk-group searchable">
+    <h4>業務交接</h4>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>進行中廠商名單、進度、窗口已面對面交接</span></label>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>寒假遊學團時間與定價已敲定</span></label>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>個人遊學 5 間產品資料已交接</span></label>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>獎金拆分已釐清結案</span></label>
+  </div>
+  <div class="chk-group searchable">
+    <h4>知識交接</h4>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>社群現況、待跟進名單、回報對象已交接</span></label>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>教育訓練機制、手冊、FAQ、排程已交接</span></label>
+    <label class="chk-item"><input type="checkbox" class="chk"><span>跨部門對接窗口已交接</span></label>
+  </div>
+
+  <h3 class="eyebrow" style="margin:30px 0 12px">給各系統 Claude Code 的指令</h3>
+  <p style="font-size:14px;color:var(--muted);margin-bottom:12px">接手 / 技術窗口確定後，把下面這段貼給各系統的 Claude Code，<b>每個獨立部署各跑一次</b>（共 6 次），開頭先填好「公司端目標帳號」。</p>
+  <div class="prompt-card searchable">
+    <div class="prompt-head"><span class="pt">PROMPT · 交接＋轉移說明書</span><button class="prompt-copy no-print" id="pCopy" onclick="copyPrompt()">複製</button></div>
+    <pre class="prompt" id="promptText">【背景】
+我準備離職，這套系統要從我的個人帳號轉移到公司名下。請你以這套系統維護者的身分，做完整盤點並產出一份「交接＋轉移說明書」。用繁體中文、條列、講重點；讀者是非工程背景的接手同仁與主管，術語請用白話解釋。
+
+【公司端目標帳號 ── 東西要搬去哪（由我填，沒有就填「無 / 待建立」）】
+- 公司 GitHub Organization：______
+- 公司 Google 帳號：______
+- 公司 Firebase 團隊 / 帳號：______
+- 公司 Vercel 團隊：______
+- API 金鑰改用公司帳號：______
+- 付款方式（公司卡 / 請款）：______
+- 自訂網域（如要用）：______
+
+【請依序產出以下五段】
+
+A. 系統概況（給非工程的人看）
+1) 使用技術（前端 / 後端 / 資料庫 / 串接服務 / 部署平台）
+2) 解決的痛點
+3) 行銷人視角
+4) 營運人視角
+5) 目前建置狀況：已完成 vs 未完成
+6) 待解決問題：已知 bug、未完成功能、技術債
+7) 操作教學步驟：step by step
+
+B. 帳號與權限盤點（表格，每項標「目前屬於：個人 / 公司 / 第三方」）
+- 託管 / 部署平台、登入帳號、專案名稱或 ID、付費方案與月費
+- 程式碼 repo：網址、public / private、擁有者
+- 對外網址、有無自訂網域
+- 第三方服務與金鑰：逐一列，各綁哪個帳號 / 哪張卡、環境變數放哪
+- Google 資產：GAS 專案擁有者與授權、連動的 Sheet / Drive 擁有者
+- 資料 / 資料庫：存在哪、所有權、有無備份
+- 排程 / 自動化：跑在哪、由誰的帳號驅動
+
+C. 轉移到公司的步驟（重點）
+- 每個資產怎麼轉：轉移所有權 / 重新部署 / 把公司加為 owner / 重辦金鑰
+- 轉移後網址會不會變？若會，列出所有要同步更新的地方
+- 建議順序、哪幾步會造成短暫中斷
+- 轉移後驗證清單
+
+D. 需要我 / 公司提供或決定的事
+把所有「程式碼裡找不到、要靠人提供」的項目獨立列出來。
+
+E. 風險與注意事項
+最容易出錯或遺漏的地方、雷區。
+
+最後請區分「已確認的事實」與「推測 / 需我確認的事項」，推測的請標註。</pre>
+  </div>
+</section>
+
+<footer>放洋留遊學 · 業務交接手冊<br>各區連結可自由增修；要讓所有人看到，記得按「編輯連結 → 匯出設定」貼回 GitHub。</footer>
+
+</main>
+
+<!-- 匯出視窗 -->
+<div class="modal" id="exportModal">
+  <div class="modal-box">
+    <h3>匯出連結設定（發布給所有人）</h3>
+    <p>目前你在頁面上做的連結變更，只存在這台裝置的瀏覽器。要讓所有人打開都看到，請：<br>① 複製下面整段 → ② 到 GitHub 編輯 <b>index.html</b> → ③ 用 Ctrl+F 搜「<b>連結資料 START</b>」，把兩個標記之間的內容整段換成這段 → ④ Commit。</p>
+    <textarea id="exportText" readonly></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="copyExport()" id="expCopy">複製</button>
+      <button class="btn btn-ghost" onclick="closeExport()">關閉</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 連結資料 START ================= */
+/* 要更新這裡：進編輯模式改連結 → 按「匯出設定」→ 把產生的內容整段貼回這兩個標記之間 → Commit */
+var DEFAULT_LINKS = {
+  "s1": [
+    {"t":"廠商維運系統","u":"https://fy2026-223ce--pr3-preview-6om70ch2.web.app/"},
+    {"t":"文件預審平台","u":"https://jojo880714.github.io/FY-doc-reviewer/"}
+  ],
+  "s2": [
+    {"t":"語校 CMS","u":"https://jojo880714.github.io/FY-school-cms/dashboard"},
+    {"t":"報價模組","u":"https://fy-quotation-system-ep.vercel.app/"}
+  ],
+  "s3": [
+    {"t":"社群監控＋文案","u":"https://jojo880714.github.io/FYapi/"}
+  ],
+  "w4": [],
+  "w5": [],
+  "w6": [],
+  "w7": [
+    {"t":"內部手冊","u":"https://jojo880714.github.io/fanyang-tools/consultant-guide/"},
+    {"t":"外部 TKB 手冊","u":"https://jojo880714.github.io/fanyang-tools/tkb-guide/"}
+  ],
+  "w8": [],
+  "w9": [],
+  "x10": [],
+  "cloud": []
+};
+/* ================= 連結資料 END ================= */
+
+var ZONE_NAMES = {s1:"廠商維運系統",s2:"語校 CMS",s3:"社群監控＋文案",w4:"廠商接洽與合約",w5:"產品與定價",w6:"社群經營",w7:"業務教育訓練",w8:"主管交辦 / 跨部門",w9:"部門常態",x10:"系統轉移",cloud:"雲端資料夾"};
+var STORE_KEY = "fyHandoverLinks_v1";
+var LINKS = {};
+
+function loadLinks(){
+  var base = JSON.parse(JSON.stringify(DEFAULT_LINKS));
+  try{
+    var saved = localStorage.getItem(STORE_KEY);
+    if(saved){ var o=JSON.parse(saved); Object.keys(base).forEach(function(k){ if(o[k]) base[k]=o[k]; }); }
+  }catch(e){/* 預覽環境不支援 localStorage：改用當下記憶體 */}
+  LINKS = base;
+}
+function saveLinks(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(LINKS)); }catch(e){/* 無法儲存(預覽)，僅當下有效 */}
+  renderAll();
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function renderZone(el){
+  var key = el.dataset.zone; var arr = LINKS[key] || (LINKS[key]=[]);
+  var h = '<span class="lz-label">相關連結</span>';
+  arr.forEach(function(lk,i){
+    h += '<span class="lz-row">'
+       + '<a class="lz-open" href="'+esc(lk.u)+'" target="_blank" rel="noopener">'+esc(lk.t||lk.u)+' ↗</a>'
+       + '<button class="lz-ico edit" title="編輯" onclick="editLink(\''+key+'\','+i+',this)">✎</button>'
+       + '<button class="lz-ico del" title="刪除" onclick="delLink(\''+key+'\','+i+')">✕</button>'
+       + '</span>';
+  });
+  if(arr.length===0) h += '<span class="lz-empty">尚無連結</span>';
+  h += '<button class="lz-add" onclick="addForm(\''+key+'\',this)">＋ 新增連結</button>';
+  el.innerHTML = h;
+}
+function renderAll(){
+  document.querySelectorAll('.links-zone').forEach(renderZone);
+  renderOverview();
+}
+function renderOverview(){
+  var box = document.getElementById('allLinks'); if(!box) return;
+  var rows='', any=false;
+  Object.keys(ZONE_NAMES).forEach(function(k){
+    var arr=LINKS[k]||[]; if(!arr.length) return; any=true;
+    arr.forEach(function(lk){
+      rows += '<tr><td style="width:180px;color:var(--muted)">'+esc(ZONE_NAMES[k])+'</td>'
+            + '<td><a href="'+esc(lk.u)+'" target="_blank" rel="noopener">'+esc(lk.t||lk.u)+' ↗</a></td></tr>';
+    });
+  });
+  box.innerHTML = any
+    ? '<table class="tbl"><thead><tr><th>所屬區塊</th><th>連結</th></tr></thead><tbody>'+rows+'</tbody></table>'
+    : '<p style="color:var(--muted);font-size:14px">尚無連結。到各區按「編輯連結」新增。</p>';
+}
+
+function addForm(key, btn){
+  if(btn.parentNode.querySelector('.lz-form')) return;
+  var f=document.createElement('div'); f.className='lz-form';
+  f.innerHTML='<input placeholder="連結名稱（例如：報名表單）" class="fT"><input placeholder="貼上網址 https://…" class="fU">'
+    +'<button class="mini save">新增</button><button class="mini cancel">取消</button>';
+  btn.parentNode.appendChild(f);
+  var t=f.querySelector('.fT'), u=f.querySelector('.fU');
+  t.focus();
+  f.querySelector('.save').onclick=function(){
+    var tv=t.value.trim(), uv=u.value.trim();
+    if(!uv){ u.focus(); return; }
+    if(!/^https?:\/\//i.test(uv)) uv='https://'+uv;
+    (LINKS[key]=LINKS[key]||[]).push({t:tv||uv,u:uv}); saveLinks();
+  };
+  f.querySelector('.cancel').onclick=function(){ f.remove(); };
+  u.addEventListener('keydown',function(e){ if(e.key==='Enter') f.querySelector('.save').click(); });
+}
+function editLink(key,i,btn){
+  var row=btn.closest('.lz-row');
+  var lk=LINKS[key][i];
+  var f=document.createElement('div'); f.className='lz-form';
+  f.innerHTML='<input class="fT"><input class="fU"><button class="mini save">儲存</button><button class="mini cancel">取消</button>';
+  row.parentNode.insertBefore(f,row.nextSibling); row.style.display='none';
+  var t=f.querySelector('.fT'), u=f.querySelector('.fU'); t.value=lk.t||''; u.value=lk.u||''; t.focus();
+  f.querySelector('.save').onclick=function(){
+    var uv=u.value.trim(); if(!uv){u.focus();return;}
+    if(!/^https?:\/\//i.test(uv)) uv='https://'+uv;
+    LINKS[key][i]={t:t.value.trim()||uv,u:uv}; saveLinks();
+  };
+  f.querySelector('.cancel').onclick=function(){ f.remove(); row.style.display=''; };
+}
+function delLink(key,i){
+  if(!confirm('確定刪除這個連結？')) return;
+  LINKS[key].splice(i,1); saveLinks();
+}
+function toggleEdit(){
+  document.body.classList.toggle('editing');
+  var on=document.body.classList.contains('editing');
+  var b=document.getElementById('editToggle');
+  b.textContent = on ? '完成編輯' : '編輯連結';
+  b.classList.toggle('on', on);
+}
+function openExport(){
+  var out = "var DEFAULT_LINKS = " + JSON.stringify(LINKS, null, 2) + ";";
+  document.getElementById('exportText').value = out;
+  document.getElementById('exportModal').classList.add('open');
+}
+function closeExport(){ document.getElementById('exportModal').classList.remove('open'); }
+function copyExport(){ doCopy(document.getElementById('exportText').value, document.getElementById('expCopy')); }
+function resetLinks(){
+  if(!confirm('重設為原始碼裡的預設連結？（會清掉這台裝置上的變更）')) return;
+  try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+  loadLinks(); renderAll();
+}
+
+/* ---- 既有功能 ---- */
+function toggleDetail(btn){ btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded')!=='true')); }
+function syncRole(r,v){ document.querySelectorAll('[data-name="'+r+'"]').forEach(function(s){ s.textContent=v||'待指派'; s.classList.toggle('unassigned',!v); }); }
+document.querySelectorAll('input[data-role]').forEach(function(inp){
+  if(inp.value.trim()) syncRole(inp.dataset.role, inp.value.trim());
+  inp.addEventListener('input',function(){ syncRole(inp.dataset.role, inp.value.trim()); });
+});
+function copyPrompt(){ doCopy(document.getElementById('promptText').innerText, document.getElementById('pCopy')); }
+function doCopy(text,btn){
+  var ok=function(){var o=btn.textContent;btn.textContent='已複製';btn.classList.add('done');setTimeout(function(){btn.textContent=o;btn.classList.remove('done');},1600);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(ok).catch(function(){fb(text,ok);});}else{fb(text,ok);}
+}
+function fb(text,ok){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}
+var chks=[].slice.call(document.querySelectorAll('.chk'));
+function updateChk(){var d=chks.filter(function(c){return c.checked;}).length;document.getElementById('chkCount').textContent=d+' / '+chks.length;document.getElementById('chkBar').style.width=(chks.length?d/chks.length*100:0)+'%';}
+chks.forEach(function(c){c.addEventListener('change',function(e){e.target.closest('.chk-item').classList.toggle('checked',e.target.checked);updateChk();});});
+updateChk();
+var search=document.getElementById('search');
+var items=[].slice.call(document.querySelectorAll('.searchable'));
+function runSearch(){
+  var q=search.value.trim().toLowerCase();
+  document.getElementById('searchClear').style.display=q?'block':'none';
+  if(!q){items.forEach(function(el){el.style.display='';});document.getElementById('noResult').style.display='none';return;}
+  var any=false;
+  items.forEach(function(el){var hit=el.textContent.toLowerCase().indexOf(q)>-1;el.style.display=hit?'':'none';if(hit){any=true;var d=el.querySelector('.detail-toggle');if(d)d.setAttribute('aria-expanded','true');}});
+  document.getElementById('noResult').style.display=any?'none':'block';
+  document.getElementById('nrTerm').textContent=search.value;
+}
+function clearSearch(){search.value='';runSearch();search.focus();}
+search.addEventListener('input',runSearch);
+var navA=[].slice.call(document.querySelectorAll('.nav-links a'));
+var secs=navA.map(function(a){return document.querySelector(a.getAttribute('href'));});
+secs.forEach(function(s){ if(s) new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id='#'+e.target.id;navA.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===id);});}});},{rootMargin:'-45% 0px -50% 0px'}).observe(s); });
+document.getElementById('exportModal').addEventListener('click',function(e){ if(e.target===this) closeExport(); });
+
+/* 初始化 */
+loadLinks(); renderAll();
+</script>
+</body>
+</html>
